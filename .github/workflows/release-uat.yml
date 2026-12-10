@@ -1,0 +1,23 @@
+name: UAT CI/CD (Release -> GHCR -> Coolify)
+
+on:
+  push:
+    branches:
+      - Release
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: uat-test-backend-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy-uat:
+    name: UAT CI/CD
+    uses: OpenOrbitNova/shared-workflows/.github/workflows/reusable-release-uat.yml@master
+    with:
+      env_file: test-backend-uat.env
+    secrets: inherit

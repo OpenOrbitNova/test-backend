@@ -1,0 +1,22 @@
+name: PR Checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    branches:
+      - Development
+      - 'Development-*'
+      - development
+      - 'development-*'
+      - Release
+      - 'Release-*'
+      - master
+
+concurrency:
+  group: pr-checks-test-backend-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pr-checks:
+    name: PR Checks
+    uses: OpenOrbitNova/shared-workflows/.github/workflows/reusable-pr-checks.yml@master
